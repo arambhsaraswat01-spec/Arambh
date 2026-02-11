@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Painkiller</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* Updated to the new high-quality file name: Girafiii.png */
+            background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), 
+                        url('Girafiii.png') no-repeat center center fixed;
+            background-size: cover; 
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            color: white;
+            overflow-x: hidden;
+        }
+        .container {
+            text-align: center;
+            /* Keep it slightly transparent to see the giraffe behind */
+            background: rgba(30, 30, 30, 0.85); 
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.7);
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid #444;
+            backdrop-filter: blur(8px); 
+        }
+        h1 { color: #ff4d6d; margin-bottom: 20px; line-height: 1.4; }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 20px;
+            min-height: 60px;
+        }
+        
+        button {
+            padding: 15px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: bold;
+        }
+        
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        
+        #noBtn { 
+            background-color: #e0e0e0; 
+            color: #333; 
+            position: relative; 
+        }
+        
+        #success-content { display: none; animation: fadeIn 1.5s ease-in; }
+
+        .main-photo {
+            width: 100%;
+            border-radius: 20px;
+            border: 3px solid #ff4d6d;
+            margin-top: 15px;
+            box-shadow: 0 0 20px rgba(255, 77, 109, 0.3);
+        }
+
+        .lyrics-box {
+            margin-top: 20px;
+            height: 150px;
+            overflow-y: scroll;
+            padding: 15px;
+            background: rgba(18, 18, 18, 0.7);
+            border-radius: 15px;
+            font-style: italic;
+            color: #ccc;
+            line-height: 1.8;
+            font-size: 15px;
+            border: 1px solid #444;
+            text-align: center;
+        }
+        .lyrics-box::-webkit-scrollbar { display: none; }
+
+        audio {
+            margin-top: 25px;
+            width: 100%;
+            filter: invert(100%) hue-rotate(180deg) brightness(1.5);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="quiz-section">
+            <h1 id="question">Will you be my Valentine? ❤️</h1>
+            <div class="buttons">
+                <button id="yesBtn">Yes</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <div id="success-content">
+            <h1 style="font-size: 1.5rem;">fck valentines, <br>would you be my painkiller?</h1>
+            
+            <img src="mylove.JPEG" alt="My Love" class="main-photo">
+
+            <audio id="mySong" controls>
+                <source src="painkiller.wav" type="audio/wav">
+            </audio>
+
+            <div class="lyrics-box">
+                <p>
+                    Baby can you make me feel alright?<br>
+                    Guide me through the pain.<br>
+                    Can you stay awake all night<br>
+                    And tell me its okay?<br><br>
+                    
+                    Can you be my painkiller?<br>
+                    Would you be my painkiller?<br><br>
+                    
+                    I'll take you two times a day<br>
+                    To make me okay<br>
+                    I swear its getting harder everytime that i pray<br><br>
+                    
+                    Can you be my painkiller?<br>
+                    Would you be my painkiller?<br><br>
+                    
+                    So baby hold me closer to you<br>
+                    I wanna do it better than him<br>
+                    You said youre alone<br>
+                    Me too, yeah me too.<br><br>
+                    
+                    Let me just try it<br>
+                    And let me be just better than your ex<br>
+                    one chance, gimme one chance
+
+                    Baby can you make me feel alright?<br>
+                    Guide me through the pain.<br>
+                    Can you stay awake all night<br>
+                    And tell me its okay?<br><br>
+                    
+                    Can you be my painkiller?<br>
+                    Would you be my painkiller?<br><br>
+                    
+                    I'll take you two times a day<br>
+                    To make me okay<br>
+                    I swear its getting harder everytime that i pray<br><br>
+                    
+                    Can you be my painkiller?<br>
+                    Would you be my painkiller?<br><br>
+
+
+                </p>
+            </div>
+            <p style="font-size: 11px; color: #666; margin-top: 15px;">(Music might take a second to load...)</p>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const quizSection = document.getElementById('quiz-section');
+        const successContent = document.getElementById('success-content');
+        const song = document.getElementById('mySong');
+
+        function moveButton() {
+            noBtn.style.position = 'fixed';
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        }
+
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+
+        yesBtn.addEventListener('click', () => {
+            quizSection.style.display = 'none';
+            successContent.style.display = 'block';
+            song.load(); 
+            song.play();
+        });
+    </script>
+</body>
+</html>
